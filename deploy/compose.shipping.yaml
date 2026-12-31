@@ -1,0 +1,16 @@
+# Merge this extension into each Frappe runtime in your deployment.
+# Paths resolve against the main Compose project, not the source checkout.
+x-shipping-runtime: &shipping-runtime
+  environment:
+    PYTHONPATH: /home/frappe/frappe-bench/apps/erpnext_shipping
+  volumes:
+    - ${SHIPPING_CHECKOUT:?Set SHIPPING_CHECKOUT}:/home/frappe/frappe-bench/apps/erpnext_shipping:ro
+    - ${SHIPPING_CHECKOUT}/erpnext_shipping/public:/home/frappe/frappe-bench/assets/erpnext_shipping:ro
+services:
+  backend:
+    <<: *shipping-runtime
+  worker:
+    <<: *shipping-runtime
+  frontend:
+    volumes:
+      - ${SHIPPING_CHECKOUT}/erpnext_shipping/public:/home/frappe/frappe-bench/assets/erpnext_shipping:ro

@@ -1,0 +1,53 @@
+{
+ "doctype": "DocType",
+ "module": "ERPNext Shipping",
+ "name": "SMSA City",
+ "field_order": [
+  "city_name",
+  "country",
+  "route_code"
+ ],
+ "fields": [
+  {
+   "fieldname": "city_name",
+   "label": "City",
+   "fieldtype": "Data",
+   "in_list_view": 1,
+   "read_only": 1,
+   "reqd": 1
+  },
+  {
+   "fieldname": "country",
+   "label": "Country",
+   "fieldtype": "Link",
+   "in_list_view": 1,
+   "read_only": 1,
+   "reqd": 1,
+   "options": "Country"
+  },
+  {
+   "fieldname": "route_code",
+   "label": "SMSA Route Code",
+   "fieldtype": "Data",
+   "in_list_view": 1,
+   "read_only": 1,
+   "reqd": 1
+  }
+ ],
+ "permissions": [
+  {
+   "role": "System Manager",
+   "read": 1
+  },
+  {
+   "role": "Stock Manager",
+   "read": 1
+  }
+ ],
+ "title_field": "city_name",
+ "sort_field": "city_name",
+ "sort_order": "ASC",
+ "autoname": "format:SA-{city_name}",
+ "search_fields": "city_name,route_code",
+ "modified": "2026-12-31 00:00:00"
+}

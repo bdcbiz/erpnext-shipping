@@ -135,4 +135,5 @@ doctype_js.update(
 	}
 )
 ignore_translatable_strings_from = ["frappe", "erpnext"]
-web_include_js = ["/assets/erpnext_shipping/js/smsa_portal.js"]
+app_include_js = ["/assets/erpnext_shipping/js/smsa_cities.js"]
+web_include_js = ["/assets/erpnext_shipping/js/smsa_portal.js", *app_include_js]

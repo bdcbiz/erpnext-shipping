@@ -9,6 +9,7 @@ import frappe
 from frappe import _
 from frappe.utils import flt, now_datetime, today
 
+from .cities import sa_country
 from .smsa_client import CHANGE, CREATE, OPS, URL, CarrierError, call, records
 
 DT = "SMSA Dispatch"
@@ -79,7 +80,7 @@ def lookup(operation: str, params=None):
 def location(name):
 	check(name, "Missing address")
 	a = frappe.get_doc("Address", name)
-	check(a.country == "Saudi Arabia" and a.city and a.address_line1, "A Saudi city and street are required")
+	check(a.country == sa_country() and a.city and a.address_line1, "A Saudi city and street are required")
 	return a
 
 

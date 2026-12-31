@@ -49,6 +49,10 @@ var smsaLookups = {
 frappe.ui.form.on("SMSA Settings",{
  refresh(frm){
   if(!frm.doc.enabled)return;
+  frm.add_custom_button(__("Sync SMSA Cities"),async()=>{
+   const {message:r}=await frappe.call({method:"erpnext_shipping.cities.sync",freeze:true});
+   frappe.msgprint(__("Received {0}, added {1}, updated {2}, missing from source {3}",[r.received,r.added,r.updated,r.missing_from_source]));
+  });
   Object.entries(smsaLookups).forEach(([operation,names])=>{
    const run=async(params)=>{
     const {message}=await frappe.call({method:"erpnext_shipping.smsa.lookup",args:{operation,params:JSON.stringify(params)},freeze:true});

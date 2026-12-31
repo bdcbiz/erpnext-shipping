@@ -29,3 +29,7 @@ Install on Frappe and ERPNext v16 with Python 3.14. Use the main branch of this 
 | Changes | cancelShipment, stoShipment |
 
 Run python -m unittest erpnext_shipping.test_smsa in the bench environment. Tests validate request structure, key isolation, tracking response parsing and write guards without contacting a carrier. For end-to-end testing use a disposable site, isolate all outbound requests, simulate a paid invoice and duplicate confirmation and verify one dispatch. Never exercise live booking as a connectivity check.
+
+## Saudi city suggestions
+
+Use SMSA Settings → Sync SMSA Cities. This reads getRTLCities and maps each city to the existing Country with code sa. SMSA City is a carrier coverage directory, not a replacement for Address.city. The same route code can identify multiple cities. The sync normalizes whitespace and matches city names case-insensitively, rejects conflicting routes, and reports missing names without deleting them. Re-run on demand. Suggestions are optional for signed-in users in Address and the Webshop address dialog after selecting Saudi Arabia. No address values, field types, country records or sales territories are changed. Existing free-text and Arabic names remain valid. SMSA retail coverage alone does not guarantee delivery availability.

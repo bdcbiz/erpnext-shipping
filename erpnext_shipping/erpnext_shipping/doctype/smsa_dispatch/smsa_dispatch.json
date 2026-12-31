@@ -1,0 +1,126 @@
+{
+ "doctype": "DocType",
+ "name": "SMSA Dispatch",
+ "module": "ERPNext Shipping",
+ "issingle": 0,
+ "engine": "InnoDB",
+ "field_order": [
+  "reference",
+  "shipment",
+  "sales_order",
+  "state",
+  "awb",
+  "last_status",
+  "checked",
+  "label_file",
+  "events",
+  "result_note"
+ ],
+ "fields": [
+  {
+   "fieldname": "reference",
+   "fieldtype": "Data",
+   "label": "Reference",
+   "options": null,
+   "read_only": 1,
+   "in_list_view": 1,
+   "unique": 1
+  },
+  {
+   "fieldname": "shipment",
+   "fieldtype": "Link",
+   "label": "Shipment",
+   "options": "Shipment",
+   "read_only": 1,
+   "in_list_view": 0,
+   "unique": 0
+  },
+  {
+   "fieldname": "sales_order",
+   "fieldtype": "Link",
+   "label": "Sales Order",
+   "options": "Sales Order",
+   "read_only": 1,
+   "in_list_view": 0,
+   "unique": 0
+  },
+  {
+   "fieldname": "state",
+   "fieldtype": "Data",
+   "label": "State",
+   "options": null,
+   "read_only": 1,
+   "in_list_view": 1,
+   "unique": 0
+  },
+  {
+   "fieldname": "awb",
+   "fieldtype": "Data",
+   "label": "Air Waybill",
+   "options": null,
+   "read_only": 1,
+   "in_list_view": 1,
+   "unique": 0
+  },
+  {
+   "fieldname": "last_status",
+   "fieldtype": "Data",
+   "label": "Latest Carrier Status",
+   "options": null,
+   "read_only": 1,
+   "in_list_view": 1,
+   "unique": 0
+  },
+  {
+   "fieldname": "checked",
+   "fieldtype": "Datetime",
+   "label": "Last Checked",
+   "options": null,
+   "read_only": 1,
+   "in_list_view": 0,
+   "unique": 0
+  },
+  {
+   "fieldname": "label_file",
+   "fieldtype": "Attach",
+   "label": "Private Label",
+   "options": null,
+   "read_only": 1,
+   "in_list_view": 0,
+   "unique": 0
+  },
+  {
+   "fieldname": "events",
+   "fieldtype": "Long Text",
+   "label": "Tracking History",
+   "options": null,
+   "read_only": 1,
+   "in_list_view": 0,
+   "unique": 0
+  },
+  {
+   "fieldname": "result_note",
+   "fieldtype": "Data",
+   "label": "Last Operation",
+   "options": null,
+   "read_only": 1,
+   "in_list_view": 0,
+   "unique": 0
+  }
+ ],
+ "permissions": [
+  {
+   "role": "System Manager",
+   "read": 1,
+   "write": 0,
+   "create": 0
+  },
+  {
+   "role": "Stock Manager",
+   "read": 1
+  }
+ ],
+ "track_changes": 0,
+ "modified": "2026-12-31 00:00:00",
+ "autoname": "field:reference"
+}

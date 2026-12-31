@@ -1,0 +1,269 @@
+{
+  "addShipment": [
+    "passKey",
+    "refNo",
+    "sentDate",
+    "idNo",
+    "cName",
+    "cntry",
+    "cCity",
+    "cZip",
+    "cPOBox",
+    "cMobile",
+    "cTel1",
+    "cTel2",
+    "cAddr1",
+    "cAddr2",
+    "shipType",
+    "PCs",
+    "cEmail",
+    "carrValue",
+    "carrCurr",
+    "codAmt",
+    "weight",
+    "custVal",
+    "custCurr",
+    "insrAmt",
+    "insrCurr",
+    "itemDesc",
+    "ShortCode",
+    "codCurr"
+  ],
+  "addShip": [
+    "passKey",
+    "refNo",
+    "sentDate",
+    "idNo",
+    "cName",
+    "cntry",
+    "cCity",
+    "cZip",
+    "cPOBox",
+    "cMobile",
+    "cTel1",
+    "cTel2",
+    "cAddr1",
+    "cAddr2",
+    "shipType",
+    "PCs",
+    "cEmail",
+    "carrValue",
+    "carrCurr",
+    "codAmt",
+    "weight",
+    "custVal",
+    "custCurr",
+    "insrAmt",
+    "insrCurr",
+    "itemDesc",
+    "sName",
+    "sContact",
+    "sAddr1",
+    "sAddr2",
+    "sCity",
+    "sPhone",
+    "sCntry",
+    "prefDelvDate",
+    "gpsPoints",
+    "ShortCode",
+    "codCurr"
+  ],
+  "addShipMPS": [
+    "passKey",
+    "refNo",
+    "sentDate",
+    "idNo",
+    "cName",
+    "cntry",
+    "cCity",
+    "cZip",
+    "cPOBox",
+    "cMobile",
+    "cTel1",
+    "cTel2",
+    "cAddr1",
+    "cAddr2",
+    "shipType",
+    "PCs",
+    "cEmail",
+    "carrValue",
+    "carrCurr",
+    "codAmt",
+    "weight",
+    "custVal",
+    "custCurr",
+    "insrAmt",
+    "insrCurr",
+    "itemDesc",
+    "sName",
+    "sContact",
+    "sAddr1",
+    "sAddr2",
+    "sCity",
+    "sPhone",
+    "sCntry",
+    "prefDelvDate",
+    "gpsPoints",
+    "ShortCode",
+    "codCurr"
+  ],
+  "addShipPDF": [
+    "passKey",
+    "refNo",
+    "sentDate",
+    "idNo",
+    "cName",
+    "cntry",
+    "cCity",
+    "cZip",
+    "cPOBox",
+    "cMobile",
+    "cTel1",
+    "cTel2",
+    "cAddr1",
+    "cAddr2",
+    "shipType",
+    "PCs",
+    "cEmail",
+    "carrValue",
+    "carrCurr",
+    "codAmt",
+    "weight",
+    "custVal",
+    "custCurr",
+    "insrAmt",
+    "insrCurr",
+    "itemDesc",
+    "sName",
+    "sContact",
+    "sAddr1",
+    "sAddr2",
+    "sCity",
+    "sPhone",
+    "sCntry",
+    "prefDelvDate",
+    "gpsPoints",
+    "vatValue",
+    "harmCode",
+    "ShortCode",
+    "codCurr"
+  ],
+  "stoShipment": [
+    "awbNo",
+    "passkey"
+  ],
+  "addShipmentDelv": [
+    "passKey",
+    "refNo",
+    "sentDate",
+    "idNo",
+    "cName",
+    "cntry",
+    "cCity",
+    "cZip",
+    "cPOBox",
+    "cMobile",
+    "cTel1",
+    "cTel2",
+    "cAddr1",
+    "cAddr2",
+    "shipType",
+    "PCs",
+    "cEmail",
+    "carrValue",
+    "carrCurr",
+    "codAmt",
+    "weight",
+    "custVal",
+    "custCurr",
+    "insrAmt",
+    "insrCurr",
+    "itemDesc",
+    "prefDelvDate",
+    "gpsPoints",
+    "ShortCode",
+    "codCurr"
+  ],
+  "getTracking": [
+    "awbNo",
+    "passkey"
+  ],
+  "getTrackingwithRef": [
+    "awbNo",
+    "passkey"
+  ],
+  "getStatus": [
+    "awbNo",
+    "passkey"
+  ],
+  "getStatusByRef": [
+    "refNo",
+    "passkey"
+  ],
+  "getTrackingByRef": [
+    "refNo",
+    "passkey"
+  ],
+  "getShipUpdates": [
+    "rowId",
+    "passKey"
+  ],
+  "getTrack": [
+    "awbNo",
+    "passkey"
+  ],
+  "getShipmentUpdates": [
+    "rowId",
+    "passKey"
+  ],
+  "cancelShipment": [
+    "awbNo",
+    "passkey",
+    "reas"
+  ],
+  "getRTLCities": [
+    "passkey"
+  ],
+  "getRTLRetails": [
+    "cityCode",
+    "passkey"
+  ],
+  "getAllRetails": [
+    "passkey"
+  ],
+  "getRTLRetailsTiming": [
+    "cityCode",
+    "passkey"
+  ],
+  "getAllRetailsTiming": [
+    "passkey"
+  ],
+  "getPDF": [
+    "awbNo",
+    "passKey"
+  ],
+  "getPDFSino": [
+    "awbNo",
+    "passKey"
+  ],
+  "getPDFBr": [
+    "awbNo",
+    "passKey",
+    "forwrdr"
+  ],
+  "getDeliveredShipments": [
+    "passKey",
+    "fromDate",
+    "ToDate"
+  ],
+  "getShipCharges": [
+    "passKey",
+    "shipCity",
+    "shipCntry",
+    "destCity",
+    "destCntry",
+    "shipType",
+    "codAmt",
+    "weight"
+  ]
+}

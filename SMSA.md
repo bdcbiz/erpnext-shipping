@@ -1,0 +1,31 @@
+# SMSA SECOM for ERPNext 16
+
+This fork selects SMSA in the Shipment form and scheduler. Upstream provider modules remain in the repository for migration compatibility. Leave them disabled. No carrier credentials, site URLs or customer records ship with the app.
+
+## Installation
+
+Install on Frappe and ERPNext v16 with Python 3.14. Use the main branch of this fork. Run bench get-app --branch main https://github.com/bdcbiz/erpnext-shipping and bench --site SITE install-app erpnext_shipping. Migrate, build assets and restart the web and worker processes during upgrades. Use the Webshop and HyperPay payments fork only for the automatic payment path. Ensure both sites and background workers use the same installed code.
+
+1. Set Company and Passkey in SMSA Settings as System Manager. The endpoint is fixed to HTTPS. A site may set smsa_https_proxy to an approved outbound proxy. Only track.smsaexpress.com on port 443 is required. The HTTP namespace in SOAP is an XML identifier.
+2. Enable queries. Verify cities, retail points, rates and account access independently. A directory response alone cannot confirm merchant permissions. Do not accept an empty result or failed rate as free delivery.
+3. Select a Saudi sender Address including telephone. For Webshop, select a Selling Shipping Rule with Saudi Arabia in its countries, a dedicated shipping account, Actual charge, same company and SAR. Use Fixed and a positive approved rate. For SMSA Live Rate the rule must produce an Actual row that the cart replaces using the carrier quote. The order rechecks this amount before submission. Confirm item weights in kg, shipment contact and sender details. The sales order validation applies to the selected rule only. Other checkout flows remain independent.
+4. Leave smsa_live absent or zero for staging. Never enable live options during simulation. Once production has been authorized, the site flag smsa_live must be numeric 1 plus explicit switches for booking, auto-booking and cancellations or returns. Ensure the scheduler and workers are active for production. Run bench --site SITE execute erpnext_shipping.smsa.poll for a manual tracking refresh. The hourly job handles up to 30 of the least recently checked open shipments per run. The dispatch form also refreshes individual shipments.
+5. Book submitted domestic customer Shipments using the SMSA actions. Automatic Webshop dispatch requires a live Paid HyperPay Transaction after commit, a submitted matching Payment Request, and a submitted receipt allocated to the order or its matching invoice. Test and pending transactions never book. Webshop orders use one parcel and prepaid DLV, with order weight in kg. Use manual Shipment for multipiece dispatch outside this flow. No COD collection is requested for prepaid orders.
+6. Open SMSA Dispatch for history, labels, carrier status, recovery and actions. A unique reference is reserved before sending the booking. On ambiguous responses recover by reference or consult the carrier. Never delete a reservation to retry an uncertain booking. A missing label is retrievable separately. A carrier return or cancellation does not refund payments, reverse stock, cancel ERP documents or create accounting entries. Dispatch state and source document status are separate. Customers can see the latest status on their own order page. Raw account-wide reports are restricted to System Manager.
+7. For rollback first disable live operations and automatic booking. Retain existing waybills and reconcile open dispatches before removing the app. Do not uninstall with unresolved carrier actions.
+
+## Contract and coverage
+
+[Service directory](https://track.smsaexpress.com/SECOM/SMSAwebService.asmx) and [WSDL](https://track.smsaexpress.com/SECOM/SMSAwebService.asmx?WSDL) define the ordered request fields in erpnext_shipping/smsa_operations.json. The transport supports 25 operations. Account entitlement and data availability vary by operation.
+
+| Purpose | Operations |
+|---|---|
+| Booking | addShipment, addShip, addShipMPS, addShipPDF, addShipmentDelv |
+| Waybill documents | getPDF, getPDFBr, getPDFSino |
+| Status and history | getStatus, getStatusByRef, getTracking, getTrackingwithRef, getTrackingByRef, getTrack |
+| Account reports | getShipUpdates, getShipmentUpdates, getDeliveredShipments |
+| Rates | getShipCharges |
+| Cities, pickup points and hours | getRTLCities, getRTLRetails, getRTLRetailsTiming, getAllRetails, getAllRetailsTiming |
+| Changes | cancelShipment, stoShipment |
+
+Run python -m unittest erpnext_shipping.test_smsa in the bench environment. Tests validate request structure, key isolation, tracking response parsing and write guards without contacting a carrier. For end-to-end testing use a disposable site, isolate all outbound requests, simulate a paid invoice and duplicate confirmation and verify one dispatch. Never exercise live booking as a connectivity check.

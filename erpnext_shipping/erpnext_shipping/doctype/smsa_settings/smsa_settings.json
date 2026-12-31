@@ -1,0 +1,119 @@
+{
+ "doctype": "DocType",
+ "name": "SMSA Settings",
+ "module": "ERPNext Shipping",
+ "issingle": 1,
+ "engine": "InnoDB",
+ "field_order": [
+  "enabled",
+  "endpoint",
+  "passkey",
+  "company",
+  "origin",
+  "shipping_rule",
+  "pricing",
+  "allow_booking",
+  "auto_book",
+  "allow_changes"
+ ],
+ "fields": [
+  {
+   "fieldname": "enabled",
+   "fieldtype": "Check",
+   "label": "Enable SMSA Queries",
+   "options": null,
+   "read_only": 0,
+   "in_list_view": 0,
+   "unique": 0
+  },
+  {
+   "fieldname": "endpoint",
+   "fieldtype": "Data",
+   "label": "HTTPS Service URL",
+   "options": null,
+   "read_only": 1,
+   "in_list_view": 0,
+   "unique": 0
+  },
+  {
+   "fieldname": "passkey",
+   "fieldtype": "Password",
+   "label": "Passkey",
+   "options": null,
+   "read_only": 0,
+   "in_list_view": 0,
+   "unique": 0
+  },
+  {
+   "fieldname": "company",
+   "fieldtype": "Link",
+   "label": "Company",
+   "options": "Company",
+   "read_only": 0,
+   "in_list_view": 0,
+   "unique": 0
+  },
+  {
+   "fieldname": "origin",
+   "fieldtype": "Link",
+   "label": "Sender Address",
+   "options": "Address",
+   "read_only": 0,
+   "in_list_view": 0,
+   "unique": 0
+  },
+  {
+   "fieldname": "shipping_rule",
+   "fieldtype": "Link",
+   "label": "Webshop Shipping Rule",
+   "options": "Shipping Rule",
+   "read_only": 0,
+   "in_list_view": 0,
+   "unique": 0
+  },
+  {
+   "fieldtype": "Select",
+   "fieldname": "pricing",
+   "label": "Webshop Pricing",
+   "options": "ERPNext Fixed Rate\nSMSA Live Rate",
+   "default": "ERPNext Fixed Rate"
+  },
+  {
+   "fieldname": "allow_booking",
+   "fieldtype": "Check",
+   "label": "Enable Live Bookings",
+   "options": null,
+   "read_only": 0,
+   "in_list_view": 0,
+   "unique": 0
+  },
+  {
+   "fieldname": "auto_book",
+   "fieldtype": "Check",
+   "label": "Book after Verified HyperPay Payment",
+   "options": null,
+   "read_only": 0,
+   "in_list_view": 0,
+   "unique": 0
+  },
+  {
+   "fieldname": "allow_changes",
+   "fieldtype": "Check",
+   "label": "Allow Cancellations and Returns",
+   "options": null,
+   "read_only": 0,
+   "in_list_view": 0,
+   "unique": 0
+  }
+ ],
+ "permissions": [
+  {
+   "role": "System Manager",
+   "read": 1,
+   "write": 1,
+   "create": 1
+  }
+ ],
+ "track_changes": 0,
+ "modified": "2026-12-31 00:00:00"
+}

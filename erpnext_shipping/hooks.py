@@ -97,7 +97,7 @@ after_install = "erpnext_shipping.install.after_install"
 # Scheduled Tasks
 # ---------------
 
-scheduler_events = {"daily": ["erpnext_shipping.erpnext_shipping.utils.update_tracking_info_daily"]}
+scheduler_events = {"hourly": ["erpnext_shipping.smsa.poll"]}
 
 # Testing
 # -------
@@ -123,14 +123,16 @@ scheduler_events = {"daily": ["erpnext_shipping.erpnext_shipping.utils.update_tr
 # auto_cancel_exempted_doctypes = ["Auto Repeat"]
 
 doc_events = {
-	"Shipment": {
-		"validate": [
-			"erpnext_shipping.erpnext_shipping.utils.validate_phone",
-		]
-	},
+	"Quotation": {"validate": "erpnext_shipping.smsa.cart_price"},
+	"Sales Order": {"before_submit": "erpnext_shipping.smsa.validate_order"},
+	"HyperPay Transaction": {"on_update": "erpnext_shipping.smsa.on_payment"},
 }
-
-# Translation
-# ------------
-# List of apps whose translatable strings should be excluded from this app's translations.
+doctype_js.update(
+	{
+		"SMSA Dispatch": "public/js/smsa_dispatch.js",
+		"SMSA Settings": "public/js/smsa_settings.js",
+		"Sales Order": "public/js/smsa_order.js",
+	}
+)
 ignore_translatable_strings_from = ["frappe", "erpnext"]
+web_include_js = ["/assets/erpnext_shipping/js/smsa_portal.js"]

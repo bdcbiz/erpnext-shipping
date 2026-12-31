@@ -1,3 +1,11 @@
+# ERPNext Shipping · SMSA
+
+SMSA-only shipping workflow for ERPNext 16, with Webshop pricing, verified HyperPay dispatch, private labels, and shipment tracking. Live carrier actions are disabled by default.
+
+[Installation, operating controls and API coverage](SMSA.md)
+
+## Upstream documentation for reference
+
 ## ERPNext Shipping
 
 A Shipping Integration for ERPNext with various platforms. Platforms integrated in this app are:
